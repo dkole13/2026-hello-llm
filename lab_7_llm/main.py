@@ -148,10 +148,8 @@ class LLMPipeline(AbstractLLMPipeline):
             device (str): The device for inference
         """
         super().__init__(model_name, dataset, max_length, batch_size, device)
-        self._model = AutoModelForCausalLM.from_pretrained("EleutherAI/pythia-160m-deduped",
-                                                           dtype=torch.float32)
-        self._tokenizer = AutoTokenizer.from_pretrained("EleutherAI/pythia-160m-deduped",
-                                                        padding_side="left")
+        self._model = AutoModelForCausalLM.from_pretrained(model_name, dtype=torch.float32)
+        self._tokenizer = AutoTokenizer.from_pretrained(model_name, padding_side="left")
 
     @report_time
     def infer_sample(self, sample: tuple[str, ...]) -> str | None:
